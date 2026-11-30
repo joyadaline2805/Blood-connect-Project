@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Connect | Save Lives</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#fffafa;color:#29212a}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid #ed526c;outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:#fff;box-shadow:0 3px 15px #00000010;position:sticky;top:0;z-index:50;gap:10px}
+.logo{font-size:23px;font-weight:800;color:#8d1938;white-space:nowrap}.logo span{color:#ed526c}
+nav a{text-decoration:none;color:#444;margin:0 9px;font-size:14px;font-weight:600}nav a:hover{color:#c52e50}
+.hbtns{display:flex;gap:8px;align-items:center}
+.btn{background:#991e40;color:#fff;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:14px;display:inline-block}
+.btn:hover{background:#6d142e}.btn.alt{background:#fff;color:#991e40;border:1px solid #991e40}.btn.sm{padding:8px 14px;font-size:13px}
+.hero{min-height:500px;display:flex;align-items:center;padding:60px 8%;background:linear-gradient(120deg,#fff0f2,#fce1e7);gap:40px}
+.hero-content,.hero-image{flex:1}.hero-image{text-align:center}
+.tag{color:#a52243;background:#ffe0e6;padding:9px 16px;border-radius:30px;display:inline-block;font-size:13px;font-weight:700}
+.hero h1{font-size:52px;line-height:1.15;margin:22px 0;color:#68172e}.hero h1 span{color:#e34262}
+.hero p{color:#71646a;line-height:1.8;max-width:490px}
+.hero-buttons{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.hero-image img{width:100%;max-width:440px;border-radius:25px;box-shadow:0 15px 40px #8d193822}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:30px 8%;gap:20px;background:#fff}
+.stat{text-align:center}.stat h2{color:#b5284b;font-size:30px}.stat p{color:#777;font-size:14px}
+section{padding:70px 8%}
+.section-title{text-align:center;margin-bottom:36px}.section-title h2{font-size:32px;color:#68172e}.section-title p{color:#888;margin-top:8px}
+.alt-bg{background:#fff6f7}
+.blood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.blood-card{background:#fff;border-radius:14px;padding:22px;text-align:center;box-shadow:0 5px 20px #00000010;transition:.2s;cursor:pointer;border:0;width:100%}
+.blood-card:hover{transform:translateY(-5px)}
+.blood-icon{background:#ffe4e9;color:#bd294c;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:21px;font-weight:700}
+.blood-card h3{margin:12px 0 6px;color:#68172e;font-size:22px}
+.s-ok{color:#198754}.s-low{color:#c97409}.s-out{color:#c62828}.stt{font-size:13px;font-weight:700}
+.box{background:#fff;box-shadow:0 10px 40px #0000000c;border-radius:18px;padding:30px;max-width:900px;margin:auto}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #eadde0;border-radius:8px;font-size:14px;background:#fff}
+label{font-size:13px;font-weight:600;color:#68172e;display:block;margin:10px 0 5px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:900px;margin:24px auto 0}
+.card{background:#fff;border:1px solid #f5e9ec;border-radius:14px;padding:20px;box-shadow:0 5px 20px #00000008}
+.card h3{color:#68172e;font-size:17px}.card p{color:#777;font-size:14px;line-height:1.6}
+.pill{display:inline-block;background:#ffe4e9;color:#bd294c;font-weight:700;border-radius:20px;padding:3px 12px;font-size:13px;margin-right:6px}
+.pill.u{background:#c62828;color:#fff}
+.card .btn{margin-top:12px}
+.empty{grid-column:1/-1;text-align:center;color:#888;padding:20px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature-card{padding:28px;background:#fff;border-radius:15px;box-shadow:0 5px 25px #00000009;border:1px solid #f5e9ec;text-align:left;cursor:pointer;width:100%}
+.feature-card:hover{border-color:#e7a0b0}
+.feature-icon{font-size:32px;margin-bottom:14px}.feature-card h3{color:#8d1938;margin-bottom:10px}.feature-card p{color:#777;line-height:1.7;font-size:14px}
+.camp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.camp-card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 20px #00000010}
+.camp-info{padding:22px}
+.camp-info h3{color:#68172e;margin-bottom:10px}.camp-info p{color:#777;line-height:1.7;font-size:14px}
+.certificate{text-align:center;background:#751b35;color:#fff;border-radius:20px;padding:50px 24px}
+.certificate h2{font-size:30px;margin-bottom:14px}.certificate p{color:#f5dce3;line-height:1.7;margin-bottom:22px}
+.certificate .btn{background:#fff;color:#8d1938}
+footer{background:#281923;color:#fff;text-align:center;padding:35px 20px}footer p{color:#c9b9c0;font-size:14px;margin-top:10px}
+/* modal */
+#ov{display:none;position:fixed;inset:0;background:rgba(25,5,15,.7);backdrop-filter:blur(5px);justify-content:center;align-items:center;z-index:999;padding:16px}
+#modal{background:#fff;width:100%;max-width:480px;max-height:90vh;overflow:auto;padding:30px 26px;border-radius:20px;position:relative;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:none}}
+#modal h2{color:#8d1938;margin-bottom:8px}#modal .sub{color:#777;line-height:1.6;margin-bottom:12px;font-size:14px}
+#x{position:absolute;top:10px;right:16px;border:0;background:none;font-size:28px;cursor:pointer;color:#666}
+.chatbox{height:260px;overflow:auto;background:#fff6f7;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.msg{max-width:78%;padding:9px 13px;border-radius:12px;font-size:14px;background:#fff;align-self:flex-start;box-shadow:0 1px 4px #0001}
+.msg.me{background:#991e40;color:#fff;align-self:flex-end}
+.chatsend{display:flex;gap:8px}.chatsend .btn{white-space:nowrap}
+.nitem{padding:12px;border-bottom:1px solid #f1e4e7;font-size:14px;color:#444}.nitem.new{background:#fff0f2;font-weight:600}
+.nitem small{display:block;color:#999;font-weight:400;margin-top:3px}
+.err{color:#c62828;font-size:13px;margin-top:8px}
+.fab{position:fixed;right:22px;width:54px;height:54px;border-radius:50%;border:0;font-size:22px;cursor:pointer;box-shadow:0 5px 15px #0003;z-index:60}
+#bell{bottom:22px;background:#991e40;color:#fff}
+#badge{position:absolute;top:-4px;right:-4px;background:#ffb300;color:#000;font-size:11px;font-weight:700;border-radius:10px;padding:2px 6px;display:none}
+#toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);opacity:0;background:#281923;color:#fff;padding:14px 22px;border-radius:10px;z-index:1000;transition:.3s;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){nav{display:none}.hero{flex-direction:column;text-align:center}.hero h1{font-size:38px}.hero p{margin:auto}.hero-buttons{justify-content:center}.stats,.blood-grid,.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){section{padding:50px 5%}.row,.res,.camp-grid,.feature-grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header>
+<div class="logo">🩸 BLOOD<span>CONNECT</span></div>
+<nav><a href="#home">Home</a><a href="#stock">Blood Stock</a><a href="#donors">Find Donors</a><a href="#requests">Requests</a><a href="#features">Features</a><a href="#camps">Camps</a></nav>
+<div class="hbtns" id="auth"></div>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<span class="tag">❤️ Every Drop Matters</span>
+<h1>A Small Drop.<br><span>A Big Difference.</span></h1>
+<p>Blood Connect brings donors, receivers and blood banks together on one platform. Connect with people, find available blood and become someone's lifesaver.</p>
+<div class="hero-buttons"><a href="#donors" class="btn">Find Blood</a><button class="btn alt" onclick="needLogin(()=>openDash())">Become a Donor</button></div>
+</div>
+<div class="hero-image"><img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=900" alt="Blood donation"></div>
+</div>
+
+<div class="stats">
+<div class="stat"><h2 id="stD">0</h2><p>Registered Donors</p></div>
+<div class="stat"><h2 id="stU">0</h2><p>Units in Blood Banks</p></div>
+<div class="stat"><h2 id="stR">0</h2><p>Open Requests</p></div>
+<div class="stat"><h2 id="stC">0</h2><p>Lives Helped (donations)</p></div>
+</div>
+
+<section class="alt-bg" id="stock">
+<div class="section-title"><h2>Live Blood Availability</h2><p>Select a blood group to see which connected blood banks hold it.</p></div>
+<div class="blood-grid" id="stockGrid"></div>
+</section>
+
+<section id="donors">
+<div class="section-title"><h2>Find Your Blood Donor</h2><p>Search eligible donors by blood group and location. Phone numbers stay private — use chat.</p></div>
+<div class="box"><div class="row">
+<select id="sg" aria-label="Blood group"><option value="">Any blood group</option></select>
+<input id="sl" type="text" placeholder="Enter your city / area" aria-label="Location">
+<button class="btn" onclick="searchDonors()">Search Donors</button>
+</div></div>
+<div class="res" id="dres"></div>
+</section>
+
+<section class="alt-bg" id="requests">
+<div class="section-title"><h2>Blood Requests</h2><p>Post an urgent need or respond to someone who needs help.</p></div>
+<div style="text-align:center;margin-bottom:24px"><button class="btn" onclick="needLogin(reqForm)">+ Request Blood</button></div>
+<div class="res" id="rres"></div>
+</section>
+
+<section id="features">
+<div class="section-title"><h2>What Makes Us Different?</h2><p>Smart features for a life-saving community.</p></div>
+<div class="feature-grid">
+<button class="feature-card" onclick="needLogin(()=>openChatList())"><div class="feature-icon">💬</div><h3>Private Chat</h3><p>Donors and receivers can communicate without sharing personal phone numbers.</p></button>
+<button class="feature-card" onclick="nearby()"><div class="feature-icon">📍</div><h3>Location Tracking</h3><p>Find nearby blood banks and discover their locations easily.</p></button>
+<button class="feature-card" onclick="openNotifs()"><div class="feature-icon">🔔</div><h3>Smart Notifications</h3><p>Receive donation reminders and important blood request notifications.</p></button>
+<button class="feature-card" onclick="location.hash='#stock'"><div class="feature-icon">🏥</div><h3>Blood Bank Stock</h3><p>View updated blood stock information from connected blood banks.</p></button>
+<button class="feature-card" onclick="location.hash='#camps'"><div class="feature-icon">🎪</div><h3>Donation Camps</h3><p>Discover upcoming blood donation camps near your location.</p></button>
+<button class="feature-card" onclick="needLogin(()=>openDash())"><div class="feature-icon">🏆</div><h3>Donor Certificates</h3><p>Get a digital appreciation certificate after a recorded blood donation.</p></button>
+</div>
+</section>
+
+<section class="alt-bg" id="camps">
+<div class="section-title"><h2>Upcoming Donation Camps</h2><p>Be a part of a life-saving event.</p></div>
+<div class="camp-grid" id="campGrid"></div>
+</section>
+
+<section>
+<div class="certificate"><h2>Be a Hero. Get Recognized. 🏆</h2>
+<p>Record your donation, then download your digital donor certificate.</p>
+<button class="btn" onclick="needLogin(()=>openDash())">Join Our Community</button></div>
+</section>
+
+<footer><div class="logo" style="color:#fff">🩸 BLOOD CONNECT</div><p>Connecting Hearts. Saving Lives.</p><p>© 2026 Blood Connect. All Rights Reserved.</p></footer>
+
+<button class="fab" id="bell" onclick="openNotifs()" aria-label="Notifications">🔔<span id="badge"></span></button>
+<div id="ov"><div id="modal" role="dialog" aria-modal="true"><button id="x" aria-label="Close" onclick="closeM()">×</button><div id="mb"></div></div></div>
+<div id="toast"></div>
+
+<script>
+const BG=['A+','A-','B+','B-','O+','O-','AB+','AB-'];
+const FULL={'A+':'A Positive','A-':'A Negative','B+':'B Positive','B-':'B Negative','O+':'O Positive','O-':'O Negative','AB+':'AB Positive','AB-':'AB Negative'};
+const KEY='bloodconnect_v1',DAY=864e5;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>new Date(d).toISOString().slice(0,10);
+const fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+
+/* ---------- data layer (localStorage acts as the database) ---------- */
+function seed(){
+  const d=(n)=>iso(Date.now()+n*DAY), mk=(id,name,g,city)=>({id,name,group:g,city,donor:true,last:'',seed:true});
+  const st=a=>Object.fromEntries(BG.map((g,i)=>[g,a[i]]));
+  return{
+    users:[mk('s1','Arun Kumar','O+','Chennai'),mk('s2','Priya Nair','A+','Chennai'),mk('s3','Imran Sheikh','B+','Bengaluru'),
+      mk('s4','Divya Raman','O-','Coimbatore'),mk('s5','Karthik S','AB+','Chennai'),mk('s6','Meena Iyer','B-','Madurai'),
+      mk('s7','Rahul Verma','A-','Hyderabad'),mk('s8','Sana Fatima','O+','Hyderabad')],
+    banks:[{id:'b1',name:'City Medical Blood Bank',city:'Chennai',stock:st([24,4,18,12,30,3,9,11])},
+      {id:'b2',name:'Community Health Centre',city:'Coimbatore',stock:st([15,2,10,8,22,0,5,6])},
+      {id:'b3',name:'Lifeline Blood Centre',city:'Bengaluru',stock:st([19,7,14,2,26,6,8,4])}],
+    camps:[{id:'c1',title:'Community Blood Donation Camp',date:d(6),place:'Community Health Centre, Coimbatore',seats:40,reg:[]},
+      {id:'c2',title:'Save Lives Donation Drive',date:d(13),place:'City Medical Centre, Chennai',seats:60,reg:[]},
+      {id:'c3',title:'College Campus Drive',date:d(21),place:'Anna University Auditorium, Chennai',seats:80,reg:[]},
+      {id:'c4',title:'World Donor Day Camp',date:d(30),place:'Lifeline Blood Centre, Bengaluru',seats:50,reg:[]}],
+    requests:[{id:'r1',by:'s2',patient:'Lakshmi (surgery)',group:'O-',units:2,hospital:'Apollo Hospital',city:'Chennai',urgent:true,note:'Needed within 24 hours',t:Date.now()-36e5,open:true}],
+    chats:{},notifs:{},donations:[],session:null,welcomed:false};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const me=()=>S.users.find(u=>u.id===S.session);
+const user=id=>S.users.find(u=>u.id===id);
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bc:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa('bc:'+p)}}
+const uid=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- helpers ---------- */
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200)}
+function openM(html){$('mb').innerHTML=html;$('ov').style.display='flex'}
+function closeM(){$('ov').style.display='none';$('mb').innerHTML='';clearInterval(window._poll)}
+$('ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+function needLogin(fn){if(me())fn();else authForm('login',fn)}
+function notify(to,txt){(S.notifs[to]=S.notifs[to]||[]).unshift({txt,t:Date.now(),read:false})}
+const eligible=u=>!u.last||(Date.now()-new Date(u.last))/DAY>=90;
+const daysLeft=u=>Math.ceil(90-(Date.now()-new Date(u.last))/DAY);
+const status=n=>n>=10?['Available','s-ok']:n>0?['Low Stock','s-low']:['Out of Stock','s-out'];
+
+/* ---------- auth ---------- */
+function renderAuth(){
+  const u=me();
+  $('auth').innerHTML=u?`<button class="btn sm alt" onclick="openDash()">👤 ${esc(u.name.split(' ')[0])}</button>`:`<button class="btn sm alt" onclick="authForm('login')">Log in</button><button class="btn sm" onclick="authForm('register')">Get Started</button>`;
+}
+function authForm(mode,after){
+  window._after=after;const reg=mode==='register';
+  openM(`<h2>${reg?'Create your account':'Welcome back'}</h2><p class="sub">${reg?'Join as a donor, receiver or blood bank.':'Log in to chat, request blood and manage your profile.'}</p>
+  <form onsubmit="doAuth(event,'${mode}')">
+  ${reg?`<label>Full name</label><input name="name" required maxlength="60">`:''}
+  <label>Email</label><input name="email" type="email" required>
+  <label>Password</label><input name="pw" type="password" required minlength="6">
+  ${reg?`<label>Blood group</label><select name="group">${BG.map(g=>`<option>${g}</option>`).join('')}</select>
+  <label>City / area</label><input name="city" required maxlength="40">
+  <label><input type="checkbox" name="donor" checked style="width:auto"> I'm willing to donate blood</label>
+  <label><input type="checkbox" name="bank" style="width:auto"> I represent a blood bank</label>`:''}
+  <div class="err" id="err"></div><br><button class="btn" style="width:100%">${reg?'Create account':'Log in'}</button></form>
+  <p class="sub" style="margin-top:14px;text-align:center">${reg?'Have an account?':'New here?'} <a href="#" onclick="authForm('${reg?'login':'register'}',window._after);return false">${reg?'Log in':'Create account'}</a></p>`);
+}
+async function doAuth(e,mode){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),email=f.email.trim().toLowerCase(),h=await hash(f.pw);
+  if(mode==='register'){
+    if(S.users.some(u=>u.email===email))return $('err').textContent='That email is already registered. Log in instead.';
+    const u={id:uid(),name:f.name.trim(),email,pw:h,group:f.group,city:f.city.trim(),donor:!!f.donor,last:'',bank:!!f.bank};
+    if(u.bank){const b={id:'b'+u.id,name:u.name,city:u.city,owner:u.id,stock:Object.fromEntries(BG.map(g=>[g,0]))};S.banks.push(b)}
+    S.users.push(u);S.session=u.id;notify(u.id,'Welcome to Blood Connect! Complete your profile from the 👤 menu.');
+  }else{
+    const u=S.users.find(x=>x.email===email&&x.pw===h);
+    if(!u)return $('err').textContent='Email or password is incorrect. Check both and try again.';
+    S.session=u.id;
+  }
+  save();closeM();renderAll();toast('Logged in as '+me().name);
+  const a=window._after;window._after=null;if(a)a();
+}
+function logout(){S.session=null;save();closeM();renderAll();toast('Logged out')}
+
+/* ---------- dashboard ---------- */
+function openDash(){
+  const u=me(),b=S.banks.find(x=>x.owner===u.id),my=S.donations.filter(d=>d.uid===u.id);
+  openM(`<h2>Hi, ${esc(u.name)}</h2><p class="sub">${esc(u.email)} · ${u.group} · ${esc(u.city)}</p>
+  <form onsubmit="saveProfile(event)">
+  <label>City / area</label><input name="city" value="${esc(u.city)}" required>
+  <label>Blood group</label><select name="group">${BG.map(g=>`<option ${g===u.group?'selected':''}>${g}</option>`).join('')}</select>
+  <label>Last donation date (optional)</label><input type="date" name="last" max="${iso(Date.now())}" value="${u.last||''}">
+  <label><input type="checkbox" name="donor" ${u.donor?'checked':''} style="width:auto"> Show me in donor search</label><br>
+  <button class="btn sm">Save profile</button></form>
+  ${b?`<hr style="margin:18px 0;border-color:#f1e4e7"><button class="btn sm alt" onclick="stockForm('${b.id}')">Update blood stock</button>`:''}
+  <hr style="margin:18px 0;border-color:#f1e4e7"><h3 style="color:#8d1938;margin-bottom:8px">My donations</h3>
+  ${my.length?my.map((d,i)=>`<div class="nitem">🩸 ${fmt(d.date)} — ${esc(d.place)}<small><a href="#" onclick="certificate(${S.donations.indexOf(d)});return false">Download certificate</a></small></div>`).join(''):'<p class="sub">No donations recorded yet.</p>'}
+  <form onsubmit="addDonation(event)" style="margin-top:10px"><div class="row" style="grid-template-columns:1fr 1fr"><input type="date" name="date" required max="${iso(Date.now())}"><input name="place" placeholder="Hospital / camp" required></div><br><button class="btn sm">Record donation</button></form>
+  <p class="sub" style="margin-top:8px;font-size:12px">Donations are self-recorded in this demo. A production version should have the blood bank confirm each donation.</p>
+  <hr style="margin:18px 0;border-color:#f1e4e7"><button class="btn sm alt" onclick="openChatList()">💬 My chats</button> <button class="btn sm alt" onclick="logout()">Log out</button>`);
+}
+function saveProfile(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),u=me();
+  Object.assign(u,{city:f.city.trim(),group:f.group,last:f.last||'',donor:!!f.donor});save();renderAll();toast('Profile saved')}
+function addDonation(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),u=me();
+  S.donations.push({uid:u.id,date:f.date,place:f.place.trim()});if(!u.last||f.date>u.last)u.last=f.date;
+  notify(u.id,`Thank you! Your donation on ${fmt(f.date)} is recorded. You can donate again after ${fmt(new Date(f.date).getTime()+90*DAY)}.`);
+  save();renderAll();openDash();toast('Donation recorded — thank you!')}
+function stockForm(id){const b=S.banks.find(x=>x.id===id);
+  openM(`<h2>Update stock</h2><p class="sub">${esc(b.name)} — units available per group.</p><form onsubmit="saveStock(event,'${id}')"><div class="row" style="grid-template-columns:1fr 1fr">${BG.map(g=>`<div><label>${g}</label><input type="number" min="0" max="999" name="${g}" value="${b.stock[g]}"></div>`).join('')}</div><br><button class="btn">Save stock</button></form>`)}
+function saveStock(e,id){e.preventDefault();const f=new FormData(e.target),b=S.banks.find(x=>x.id===id);
+  BG.forEach(g=>{const n=Math.max(0,parseInt(f.get(g))||0);if(n<=3&&b.stock[g]>3)S.users.filter(u=>u.donor&&u.group===g&&u.city.toLowerCase()===b.city.toLowerCase()&&eligible(u)).forEach(u=>notify(u.id,`${b.name} is running low on ${g}. Could you donate?`));b.stock[g]=n});
+  save();renderAll();closeM();toast('Stock updated')}
+
+/* ---------- stock ---------- */
+const totals=g=>S.banks.reduce((a,b)=>a+(b.stock[g]||0),0);
+function renderStock(){
+  $('stockGrid').innerHTML=BG.map(g=>{const [t,c]=status(totals(g));return`<button class="blood-card" onclick="bankList('${g}')"><div class="blood-icon">${g}</div><h3>${FULL[g]}</h3><p class="stt ${c}">● ${t} (${totals(g)} units)</p></button>`}).join('');
+}
+function bankList(g){
+  openM(`<h2>${FULL[g]} (${g})</h2><p class="sub">Connected blood banks and current units.</p>${S.banks.map(b=>{const n=b.stock[g]||0,[t,c]=status(n);return`<div class="nitem"><b>${esc(b.name)}</b> — ${esc(b.city)}<br><span class="stt ${c}">● ${n} units · ${t}</span><small><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(b.name+' '+b.city)}">Open in Maps</a></small></div>`}).join('')}`);
+}
+function nearby(){const c=me()?me().city:'';
+  openM(`<h2>Find nearby blood banks</h2><p class="sub">Enter your area to open blood banks near you in Google Maps.</p><form onsubmit="event.preventDefault();window.open('https://www.google.com/maps/search/blood+bank+near+'+encodeURIComponent(this.q.value),'_blank','noopener')"><input name="q" value="${esc(c)}" placeholder="Area or city" required><br><br><button class="btn">Search on map</button></form>
+  <h3 style="margin:18px 0 6px;color:#8d1938">Connected banks</h3>${S.banks.map(b=>`<div class="nitem"><b>${esc(b.name)}</b> — ${esc(b.city)}</div>`).join('')}`)}
+
+/* ---------- donor search ---------- */
+function searchDonors(){
+  const g=$('sg').value,l=$('sl').value.trim().toLowerCase(),m=me();
+  const list=S.users.filter(u=>u.donor&&u.id!==(m&&m.id)&&(!g||u.group===g)&&(!l||u.city.toLowerCase().includes(l)));
+  $('dres').innerHTML=list.length?list.map(u=>{const ok=eligible(u);return`<div class="card"><h3>${esc(u.name)}</h3><p><span class="pill">${u.group}</span>📍 ${esc(u.city)}</p><p>${ok?'<span class="s-ok">● Eligible to donate</span>':`<span class="s-low">● Available again in ${daysLeft(u)} days</span>`}</p><button class="btn sm" onclick="needLogin(()=>openChat('${u.id}'))">💬 Message donor</button></div>`}).join(''):'<p class="empty">No donors match yet. Try another city, a different group, or <a href="#requests">post a blood request</a>.</p>';
+}
+
+/* ---------- requests ---------- */
+function reqForm(){const u=me();
+  openM(`<h2>Request blood</h2><p class="sub">Matching donors in the city are notified. Responses come through private chat.</p>
+  <form onsubmit="postReq(event)"><label>Patient / reason</label><input name="patient" required maxlength="60">
+  <div class="row" style="grid-template-columns:1fr 1fr"><div><label>Blood group</label><select name="group">${BG.map(g=>`<option ${g===u.group?'selected':''}>${g}</option>`).join('')}</select></div><div><label>Units</label><input type="number" name="units" min="1" max="20" value="1" required></div></div>
+  <label>Hospital</label><input name="hospital" required maxlength="60"><label>City</label><input name="city" value="${esc(u.city)}" required>
+  <label>Note</label><input name="note" maxlength="100" placeholder="e.g. needed by tomorrow 10 AM"><label><input type="checkbox" name="urgent" style="width:auto"> Mark as urgent</label><br><button class="btn" style="width:100%">Post request</button></form>`)}
+function postReq(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),u=me();
+  const r={id:uid(),by:u.id,patient:f.patient.trim(),group:f.group,units:+f.units,hospital:f.hospital.trim(),city:f.city.trim(),note:f.note.trim(),urgent:!!f.urgent,t:Date.now(),open:true};
+  S.requests.unshift(r);let n=0;
+  S.users.filter(x=>x.donor&&x.id!==u.id&&x.group===r.group&&x.city.toLowerCase()===r.city.toLowerCase()&&eligible(x)).forEach(x=>{notify(x.id,`${r.urgent?'URGENT: ':''}${r.group} blood needed at ${r.hospital}, ${r.city}.`);n++});
+  save();renderAll();closeM();toast(`Request posted. ${n} matching donor${n===1?'':'s'} notified.`)}
+function renderReqs(){
+  const m=me(),L=S.requests.filter(r=>r.open);
+  $('rres').innerHTML=L.length?L.map(r=>{const u=user(r.by),mine=m&&m.id===r.by;return`<div class="card"><h3>${r.urgent?'<span class="pill u">Urgent</span>':''}${esc(r.patient)}</h3><p><span class="pill">${r.group}</span>${r.units} unit${r.units>1?'s':''} · ${esc(r.hospital)}, ${esc(r.city)}</p><p>${esc(r.note)}<br><small>Posted ${fmt(r.t)} by ${esc(u?u.name:'a member')}</small></p>${mine?`<button class="btn sm alt" onclick="closeReq('${r.id}')">Mark fulfilled</button>`:`<button class="btn sm" onclick="needLogin(()=>respond('${r.id}'))">I can donate</button>`}</div>`}).join(''):'<p class="empty">No open requests right now.</p>';
+}
+function respond(id){const r=S.requests.find(x=>x.id===id),u=me();
+  if(!eligible(u))return toast(`You can donate again in ${daysLeft(u)} days.`);
+  notify(r.by,`${u.name} (${u.group}, ${u.city}) can help with your ${r.group} request.`);save();openChat(r.by);toast('Requester notified — say hello!')}
+function closeReq(id){S.requests.find(r=>r.id===id).open=false;save();renderAll();toast('Request closed')}
+
+/* ---------- chat ---------- */
+const ckey=(a,b)=>[a,b].sort().join('|');
+const REPLIES=['Hi! Yes, I can help. Which hospital is it?','Thanks for reaching out. When do you need it?','I\'m available this week. Let\'s coordinate here.','Happy to donate — please share the hospital name and time.'];
+function openChat(id){
+  const o=user(id),k=ckey(me().id,id);
+  openM(`<h2>💬 ${esc(o.name)}</h2><p class="sub">${o.group} · ${esc(o.city)} — phone numbers stay private.</p><div class="chatbox" id="cb"></div>
+  <form class="chatsend" onsubmit="sendMsg(event,'${id}')"><input name="t" placeholder="Type a message" autocomplete="off" required maxlength="300"><button class="btn sm">Send</button></form>`);
+  const draw=()=>{const c=$('cb');if(!c)return;const a=S.chats[k]||[];c.innerHTML=a.length?a.map(m=>`<div class="msg ${m.from===me().id?'me':''}">${esc(m.txt)}</div>`).join(''):'<p class="sub">Say hello to start the conversation.</p>';c.scrollTop=c.scrollHeight};
+  draw();clearInterval(window._poll);window._poll=setInterval(()=>{try{const n=JSON.parse(localStorage.getItem(KEY));if(n&&n.chats){S.chats=n.chats;draw()}}catch(e){}},2000);
+}
+function sendMsg(e,id){e.preventDefault();const t=e.target.t.value.trim(),u=me(),k=ckey(u.id,id);if(!t)return;
+  (S.chats[k]=S.chats[k]||[]).push({from:u.id,txt:t,t:Date.now()});notify(id,`New message from ${u.name}`);save();e.target.reset();openChatRefresh(id);
+  const o=user(id);if(o.seed)setTimeout(()=>{S.chats[k].push({from:id,txt:REPLIES[Math.floor(Math.random()*REPLIES.length)],t:Date.now()});save();openChatRefresh(id)},1400)}
+function openChatRefresh(id){const k=ckey(me().id,id),c=$('cb');if(!c)return;c.innerHTML=S.chats[k].map(m=>`<div class="msg ${m.from===me().id?'me':''}">${esc(m.txt)}</div>`).join('');c.scrollTop=c.scrollHeight}
+function openChatList(){const m=me(),ids=Object.keys(S.chats).filter(k=>k.split('|').includes(m.id)).map(k=>k.split('|').find(x=>x!==m.id));
+  openM(`<h2>My chats</h2>${ids.length?ids.map(i=>{const o=user(i);return o?`<div class="nitem"><a href="#" onclick="openChat('${i}');return false"><b>${esc(o.name)}</b></a> — ${o.group}, ${esc(o.city)}</div>`:''}).join(''):'<p class="sub">No chats yet. Find a donor and send a message.</p>'}`)}
+
+/* ---------- notifications ---------- */
+function unread(){const m=me();return m?(S.notifs[m.id]||[]).filter(n=>!n.read).length:0}
+function renderBadge(){const n=unread(),b=$('badge');b.style.display=n?'block':'none';b.textContent=n}
+function openNotifs(){
+  const m=me();if(!m)return authForm('login',openNotifs);
+  const L=S.notifs[m.id]||[];
+  openM(`<h2>Notifications</h2>${L.length?L.map(n=>`<div class="nitem ${n.read?'':'new'}">${esc(n.txt)}<small>${new Date(n.t).toLocaleString('en-IN')}</small></div>`).join(''):'<p class="sub">You are all caught up.</p>'}${m.last&&eligible(m)?'<div class="nitem">✅ You are eligible to donate again.</div>':''}`);
+  L.forEach(n=>n.read=true);save();renderBadge();
+}
+
+/* ---------- camps ---------- */
+function renderCamps(){
+  const m=me();
+  $('campGrid').innerHTML=S.camps.map(c=>{const left=c.seats-c.reg.length,joined=m&&c.reg.includes(m.id);return`<div class="camp-card"><div class="camp-info"><h3>${esc(c.title)}</h3><p>📅 ${fmt(c.date)}</p><p>📍 ${esc(c.place)}</p><p>${left} of ${c.seats} slots open</p><br>${joined?`<button class="btn sm alt" onclick="campToggle('${c.id}')">Cancel registration</button>`:left>0?`<button class="btn sm" onclick="needLogin(()=>campToggle('${c.id}'))">Register</button>`:'<span class="s-out stt">Camp full</span>'}</div></div>`}).join('');
+}
+function campToggle(id){const c=S.camps.find(x=>x.id===id),u=me(),i=c.reg.indexOf(u.id);
+  if(i>-1){c.reg.splice(i,1);toast('Registration cancelled')}
+  else{if(!eligible(u))return toast(`You can donate again in ${daysLeft(u)} days.`);c.reg.push(u.id);notify(u.id,`Registered for "${c.title}" on ${fmt(c.date)} at ${c.place}.`);toast('Registered! Details are in notifications.')}
+  save();renderAll()}
+
+/* ---------- certificate (canvas -> PNG) ---------- */
+function certificate(i){
+  const d=S.donations[i],u=user(d.uid),c=document.createElement('canvas');c.width=1200;c.height=800;const x=c.getContext('2d');
+  x.fillStyle='#fffafa';x.fillRect(0,0,1200,800);x.strokeStyle='#8d1938';x.lineWidth=14;x.strokeRect(30,30,1140,740);x.lineWidth=3;x.strokeRect(55,55,1090,690);
+  x.textAlign='center';x.fillStyle='#8d1938';x.font='bold 40px Segoe UI, sans-serif';x.fillText('BLOOD CONNECT',600,140);
+  x.fillStyle='#68172e';x.font='bold 64px Georgia, serif';x.fillText('Certificate of Appreciation',600,250);
+  x.fillStyle='#71646a';x.font='26px Segoe UI, sans-serif';x.fillText('This certificate is proudly presented to',600,330);
+  x.fillStyle='#e34262';x.font='italic bold 70px Georgia, serif';x.fillText(u.name,600,430);
+  x.fillStyle='#444';x.font='26px Segoe UI, sans-serif';x.fillText(`for donating blood (${u.group}) on ${fmt(d.date)} at ${d.place}.`,600,510);
+  x.fillText('Your generosity can save up to three lives.',600,560);
+  x.fillStyle='#8d1938';x.font='bold 30px Segoe UI, sans-serif';x.fillText('🩸 Thank you, hero.',600,660);
+  x.fillStyle='#999';x.font='16px Segoe UI, sans-serif';x.fillText('Ref: BC-'+(d.date.replace(/-/g,''))+'-'+u.id.slice(-4).toUpperCase(),600,715);
+  const a=document.createElement('a');a.download='blood-connect-certificate.png';a.href=c.toDataURL('image/png');a.click();toast('Certificate downloaded');
+}
+
+/* ---------- boot ---------- */
+function renderStats(){
+  $('stD').textContent=S.users.filter(u=>u.donor).length;
+  $('stU').textContent=BG.reduce((a,g)=>a+totals(g),0);
+  $('stR').textContent=S.requests.filter(r=>r.open).length;
+  $('stC').textContent=S.donations.length*3;
+}
+function renderAll(){renderAuth();renderStock();renderReqs();renderCamps();renderStats();renderBadge();searchDonors()}
+BG.forEach(g=>{const o=document.createElement('option');o.textContent=g;$('sg').appendChild(o)});
+renderAll();
+if(!S.welcomed){S.welcomed=true;save();setTimeout(()=>toast('Welcome to Blood Connect — one donation can save a life.'),700)}
+</script>
+</body></html>
